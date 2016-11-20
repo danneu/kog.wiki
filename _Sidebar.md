@@ -1,8 +1,6 @@
-# Kog vs Spark
+## Kog vs Spark
 
-Out of curiosity, here's how Spark's [usage examples](https://github.com/perwendel/spark) could look in Kog.
-
-Helps me reflect on basic functionality that's missing in Kog or things that need improvement.
+Spark's [usage examples](https://github.com/perwendel/spark) in Kog.
 
 - [Routing example](https://github.com/danneu/kog/wiki/Routing-example)
 - [CRUD example](https://github.com/danneu/kog/wiki/CRUD-example)
