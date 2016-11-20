@@ -54,26 +54,23 @@ public class FilterExample {
 ``` kotlin
 val users: Map<String, String> = mapOf("foo" to "password1", "bar" to "password2")
 
+val checkCredentials: Middleware = { handler -> fun(req: Request): Response {
+    // Check ?user ?password combo
+    val (user, password) = Pair(req.query["user"], req.query["password"])
+    val isAuthentic = (users[user]?.equals(password) ?: false)
+    if (!isAuthentic) { return Response(Status.unauthorized).text("You are not welcome here") }
+    return handler(req)
+}}
+
+val addHeaders: Middleware = { handler -> { req -> 
+    val response = handler(req)
+    response
+      .setHeader("Foo", "Set in middleware")
+      .setHeader("Spark", "Set in middleware")
+}}
+
 val router = Router {
-    group("/hello") {
-        // Only applies when request hits GET /hello
-        use { handler -> fun(req: Request): Response {
-            // Check ?user ?password combo
-            val (user, password) = Pair(req.query["user"], req.query["password"])
-            val isAuthentic = (users[user]?.equals(password) ?: false)
-            if (!isAuthentic) { return Response(Status.unauthorized).text("You are not welcome here") }
-
-            // Let downstream handler handle the request
-            val response = handler(req)
-
-            // Add response headers
-            response.setHeader("Foo", "Set in middleware")
-            response.setHeader("Spark", "Set in middleware")
-
-            return response
-        }}
-        get("/") { Response().text("Hello World!") }
-    }
+    get("/hello", arrayOf(checkCredentials, addHeaders)) { Response().text("Hello World!") }
 }
 
 fun main(args: Array<String>) {
