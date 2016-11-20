@@ -1,1 +1,1 @@
-Welcome to the kog wiki!
+Check the sidebar to the right -->
