@@ -70,7 +70,9 @@ val addHeaders: Middleware = { handler -> { req ->
 }}
 
 val router = Router {
-    get("/hello", arrayOf(checkCredentials, addHeaders)) { Response().text("Hello World!") }
+    get("/hello", arrayOf(checkCredentials, addHeaders)) { 
+        Response().text("Hello World!") 
+    }
 }
 
 fun main(args: Array<String>) {
