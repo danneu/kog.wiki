@@ -1,4 +1,4 @@
-## Kog vs Spark
+#### Kog vs Spark
 
 Spark's [usage examples](https://github.com/perwendel/spark) in Kog.
 
