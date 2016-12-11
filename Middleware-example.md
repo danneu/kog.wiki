@@ -56,7 +56,7 @@ val users: Map<String, String> = mapOf("foo" to "password1", "bar" to "password2
 
 val checkCredentials: Middleware = { handler -> fun(req: Request): Response {
     // Check ?user ?password combo
-    val (user, password) = Pair(req.query["user"], req.query["password"])
+    val (user, password) = req.query["user"] to req.query["password"]
     val isAuthentic = (users[user]?.equals(password) ?: false)
     if (!isAuthentic) { return Response(Status.unauthorized).text("You are not welcome here") }
     return handler(req)
